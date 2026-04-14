@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>Presence — Your Soul, Preserved Forever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+JP:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* ── Morandi · warm dust · tender grey ── */
+  --ink:#2A2420;--ink2:#4E443C;--ink3:#8C8278;
+  --cream:#EDE7DF;--parch:#E3D9D0;--stone:#CEBFB4;--stone2:#BEAFA4;
+  --gold:#C4A882;--gold2:#DDD0BC;--gold3:#9E8060;
+  --rose:#C4A09A;--sage:#8EA89A;--mist:#9BAABB;
+  --dark:#231F1C;
+  --r:12px;
+}
+/* Body uses warm linen, not white */
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── LANG ── */
+.lw{position:fixed;top:22px;right:22px;z-index:300}
+.lb{display:flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;background:rgba(253,252,250,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stone);border-radius:100px;cursor:pointer;font-size:12.5px;color:var(--ink2);transition:all .22s;user-select:none}
+.lb:hover{border-color:var(--gold)}
+.lc{font-size:8px;opacity:.5;transition:transform .22s}
+.lw.open .lc{transform:rotate(180deg)}
+.ld{position:absolute;top:calc(100% + 7px);right:0;background:rgba(253,252,250,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--stone);border-radius:14px;padding:7px;min-width:185px;box-shadow:0 16px 50px rgba(0,0,0,.09);opacity:0;transform:translateY(-5px) scale(.97);pointer-events:none;transition:all .2s cubic-bezier(.4,0,.2,1)}
+.lw.open .ld{opacity:1;transform:none;pointer-events:all}
+.lo{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;cursor:pointer;transition:background .13s;font-size:13px;color:var(--ink2)}
+.lo:hover{background:var(--parch);color:var(--ink)}
+.lo.act{color:var(--gold);font-weight:400}
+.lo-n{font-size:10.5px;color:var(--ink3)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:rgba(253,252,250,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(216,207,202,.55)}
+.logo{font-family:'DM Serif Display',serif;font-size:19px;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.logo-dot{color:var(--gold)}
+.nav-ul{display:flex;gap:28px;list-style:none}
+.nav-ul a{font-size:12.5px;letter-spacing:.05em;text-decoration:none;color:var(--ink3);transition:color .2s}
+.nav-ul a:hover{color:var(--ink)}
+.nav-cta{font-size:12px;letter-spacing:.06em;padding:8px 20px;border:1.5px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:100px;transition:all .22s;margin-right:130px}
+.nav-cta:hover{background:var(--gold);color:#fff}
+
+/* ── HERO ── */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 80px 80px;position:relative;overflow:hidden;background:var(--cream)}
+.hero-inner{max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.hero-left{}
+.hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 70% at 20% 40%,rgba(196,168,130,.07) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 70%,rgba(196,122,110,.05) 0%,transparent 55%)}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;padding:6px 15px;border:1px solid var(--gold2);border-radius:100px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold3);margin-bottom:32px;position:relative}
+.tpulse{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:tp 2s ease-in-out infinite}
+@keyframes tp{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+.h1{font-family:'DM Serif Display',serif;font-size:clamp(40px,5vw,76px);font-weight:400;line-height:1.1;letter-spacing:-.02em;margin-bottom:22px;position:relative}
+.h1 em{font-style:italic;color:var(--gold)}
+.hero-p{font-size:clamp(14px,1.5vw,17px);color:var(--ink2);line-height:1.8;margin-bottom:44px;position:relative;max-width:440px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.btn-d{display:inline-block;padding:13px 34px;background:var(--ink);color:#fff;text-decoration:none;border-radius:100px;font-size:13px;letter-spacing:.05em;transition:all .27s}
+.btn-d:hover{background:var(--gold);transform:translateY(-2px);box-shadow:0 12px 40px rgba(196,168,130,.26)}
+.btn-o{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border:1.5px solid var(--stone);color:var(--ink2);text-decoration:none;border-radius:100px;font-size:13px;transition:all .22s}
+.btn-o:hover{border-color:var(--gold2);color:var(--ink)}
+.pr{width:19px;height:19px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:7px;padding-left:2px;flex-shrink:0}
+.hero-wv{display:none}
+.wb{width:3px;border-radius:100px;background:var(--gold);animation:wv 1.6s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+/* ── HERO CHAT ── */
+.hero-chat{background:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 48px 100px rgba(42,36,32,.22),0 0 0 1px rgba(255,255,255,.06)}
+.hc-head{padding:26px 28px 22px;border-bottom:1px solid rgba(255,255,255,.07)}
+.hc-over{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(196,168,130,.6);margin-bottom:10px}
+.hc-title{font-family:'DM Serif Display',serif;font-size:19px;color:var(--cream);font-style:italic;line-height:1.35;margin-bottom:8px}
+.hc-sub{font-size:12px;color:rgba(237,231,223,.35);line-height:1.65}
+.hc-msgs{padding:20px 24px 26px}
+.hero-chat .clbl{color:rgba(237,231,223,.22);font-size:10px;margin-bottom:18px}
+.hero-chat .mm{color:rgba(237,231,223,.32)}
+.hero-chat .msg.mu{background:rgba(255,255,255,.08);color:rgba(237,231,223,.85);border-radius:18px 18px 5px 18px}
+.hero-chat .msg.ma{background:rgba(196,168,130,.14);color:rgba(237,231,223,.88);border:1px solid rgba(196,168,130,.18);border-radius:18px 18px 18px 5px}
+
+/* ── QUOTE ── */
+.qt{padding:110px 24px;background:var(--parch);text-align:center}
+.qm{font-family:'DM Serif Display',serif;font-size:90px;color:var(--gold2);line-height:.4;display:block;margin-bottom:32px}
+.qtxt{font-family:'DM Serif Display',serif;font-size:clamp(20px,3.2vw,36px);font-weight:400;line-height:1.6;max-width:660px;margin:0 auto 24px;color:var(--ink)}
+.qtxt strong{color:var(--gold)}
+.qattr{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+
+/* ── SECTION HEADER ── */
+.sec{padding:110px 48px;max-width:1180px;margin:0 auto}
+.ey{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.sh{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,50px);font-weight:400;line-height:1.25;margin-bottom:64px;max-width:500px}
+
+/* ── PERSONALITY CARDS ── */
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.pcard{padding:48px 40px;background:var(--parch);transition:background .28s;cursor:default}
+.pcard:hover{background:var(--stone)}
+.pico{width:40px;height:40px;margin-bottom:24px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ph{font-family:'DM Serif Display',serif;font-size:19px;font-weight:400;margin-bottom:12px}
+.pp{font-size:13.5px;color:var(--ink3);line-height:1.85}
+
+/* ── PLATFORMS ── */
+.platforms{padding:100px 48px;background:var(--ink);text-align:center}
+.platforms .ey{color:rgba(196,168,130,.6)}
+.platforms .sh{color:var(--cream);margin:0 auto 56px;text-align:center;max-width:600px}
+.plat-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plat{padding:28px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;transition:all .25s;cursor:default}
+.plat:hover{background:rgba(196,168,130,.08);border-color:rgba(196,168,130,.2)}
+.plat-icon{font-size:28px;margin-bottom:10px}
+.plat-name{font-size:12.5px;letter-spacing:.05em;color:rgba(237,231,223,.5)}
+.plat-note{font-size:11px;color:rgba(196,168,130,.5);margin-top:4px}
+
+/* ── HOW ── */
+.how-wrap{padding:110px 48px;background:var(--parch)}
+.how-in{max-width:1100px;margin:0 auto}
+.how-in .sh{margin-bottom:72px}
+.timeline{display:flex;flex-direction:column;gap:0}
+.titem{display:grid;grid-template-columns:80px 1fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--stone);position:relative}
+.titem:last-child{border-bottom:none}
+.tnum{font-family:'DM Serif Display',serif;font-size:56px;color:rgba(196,168,130,.18);line-height:1;padding-top:6px;text-align:center}
+.tcont{}
+.th{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;margin-bottom:10px}
+.tp{font-size:14px;color:var(--ink3);line-height:1.85;max-width:680px}
+.tbadge{display:inline-block;margin-top:12px;padding:5px 12px;background:rgba(196,168,130,.1);border:1px solid rgba(196,168,130,.25);border-radius:100px;font-size:11.5px;color:var(--gold3);letter-spacing:.04em}
+
+/* ── GUARDIAN ── */
+.guardian{padding:110px 48px;background:var(--ink)}
+.guardian-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.guardian .ey{color:rgba(196,168,130,.6)}
+.guardian .sh{color:var(--cream);margin-bottom:28px}
+.g-desc{font-size:15px;color:rgba(237,231,223,.5);line-height:1.9;margin-bottom:36px}
+.g-steps{display:flex;flex-direction:column;gap:18px}
+.g-step{display:flex;align-items:flex-start;gap:14px}
+.g-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:7px}
+.g-txt{font-size:13.5px;color:rgba(237,231,223,.6);line-height:1.75}
+.g-txt strong{color:rgba(237,231,223,.85);font-weight:400}
+.g-visual{display:flex;flex-direction:column;gap:12px}
+.g-card{padding:20px 24px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.g-card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.g-icon{font-size:18px}
+.g-label{font-size:12.5px;color:rgba(196,168,130,.7);letter-spacing:.04em}
+.g-body{font-size:13px;color:rgba(237,231,223,.45);line-height:1.7}
+
+/* ── DEMO ── */
+.demo{padding:140px 24px;text-align:center;position:relative;overflow:hidden}
+.demo-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 65% 65% at 50% 50%,rgba(196,168,130,.07) 0%,transparent 65%)}
+.dh{font-family:'DM Serif Display',serif;font-size:clamp(30px,5vw,64px);font-weight:400;line-height:1.3;max-width:680px;margin:0 auto 36px;position:relative}
+.dh em{font-style:italic;color:var(--gold)}
+.dp{font-size:clamp(14px,1.5vw,17px);color:var(--ink2);max-width:500px;margin:0 auto 56px;line-height:1.85;position:relative}
+.chat{max-width:490px;margin:0 auto;text-align:left}
+.clbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);text-align:center;margin-bottom:24px}
+.msg{padding:15px 20px;border-radius:18px;font-size:14px;line-height:1.65;margin-bottom:9px;max-width:86%;opacity:0;transform:translateY(7px);transition:opacity .45s ease,transform .45s ease}
+.msg.show{opacity:1;transform:none}
+.mu{background:var(--stone);color:var(--ink);border-radius:18px 18px 5px 18px;margin-left:auto}
+.ma{background:var(--ink);color:var(--cream);border-radius:18px 18px 18px 5px}
+.mm{font-size:10.5px;color:var(--ink3);margin-bottom:16px;display:flex;align-items:center;gap:5px;opacity:0;transition:opacity .4s ease}
+.mm.show{opacity:1}
+.mmr{justify-content:flex-end}
+.vbs{display:inline-flex;align-items:center;gap:2px}
+.vb{width:2.5px;border-radius:100px;background:var(--gold);animation:wv .9s ease-in-out infinite}
+.vb:nth-child(2){animation-delay:.12s;height:15px!important}
+.vb:nth-child(3){animation-delay:.24s;height:10px!important}
+.vb:nth-child(4){animation-delay:.36s;height:17px!important}
+.vb:nth-child(5){animation-delay:.48s;height:11px!important}
+
+/* ── VOICE SHOWCASE ── */
+.vshowcase{padding:110px 48px;background:var(--ink);text-align:center}
+.vs-in{max-width:700px;margin:0 auto}
+.vshowcase .ey{color:rgba(196,168,130,.6)}
+.vshowcase .sh{color:var(--cream);margin:0 auto 16px;text-align:center;max-width:500px}
+.vs-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;text-align:left;transition:all .4s ease}
+.vs-header{padding:24px 28px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:16px}
+.vs-avatar{position:relative;flex-shrink:0}
+.vs-ring{position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--gold);opacity:.5;animation:vsring 2s ease-in-out infinite}
+@keyframes vsring{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.05);opacity:.7}}
+.vs-initials{width:44px;height:44px;border-radius:50%;background:rgba(196,168,130,.15);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:18px;color:var(--gold)}
+.vs-name{font-size:15px;color:var(--cream);margin-bottom:3px;font-family:'DM Serif Display',serif}
+.vs-since{font-size:11.5px;color:rgba(237,231,223,.35);letter-spacing:.04em}
+.vs-play-area{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.vs-wave{display:flex;align-items:center;gap:2.5px}
+.vwb{width:2.5px;border-radius:100px;background:var(--gold);animation:wv .9s ease-in-out infinite}
+.vwb:nth-child(1){height:8px;animation-delay:0s}
+.vwb:nth-child(2){height:16px;animation-delay:.1s}
+.vwb:nth-child(3){height:10px;animation-delay:.2s}
+.vwb:nth-child(4){height:20px;animation-delay:.3s}
+.vwb:nth-child(5){height:14px;animation-delay:.4s}
+.vwb:nth-child(6){height:22px;animation-delay:.5s}
+.vwb:nth-child(7){height:12px;animation-delay:.4s}
+.vwb:nth-child(8){height:18px;animation-delay:.3s}
+.vwb:nth-child(9){height:8px;animation-delay:.2s}
+.vs-playing{font-size:10.5px;color:rgba(196,168,130,.6);letter-spacing:.08em}
+.vs-body{padding:28px}
+.vs-line{padding:12px 18px;border-radius:14px;font-size:14px;line-height:1.65;margin-bottom:10px;max-width:88%;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.vs-line.show{opacity:1;transform:none}
+.vs-line.user{background:rgba(255,255,255,.06);color:rgba(237,231,223,.75);border-radius:14px 14px 4px 14px;margin-left:auto}
+.vs-line.ai{background:rgba(196,168,130,.1);color:rgba(237,231,223,.85);border:1px solid rgba(196,168,130,.15);border-radius:14px 14px 14px 4px}
+
+/* ── STORIES ── */
+.stories{padding:110px 48px;background:var(--parch)}
+.stories-in{max-width:1100px;margin:0 auto}
+.stories-in .sh{margin-bottom:60px}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.story-card{padding:40px 36px;background:#fff;border-radius:18px;box-shadow:0 2px 24px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:28px;transition:all .3s}
+.story-card:hover{transform:translateY(-4px);box-shadow:0 12px 44px rgba(0,0,0,.09)}
+.story-quote{font-family:'DM Serif Display',serif;font-size:17px;font-weight:400;line-height:1.7;color:var(--ink);flex:1}
+.story-quote::before{content:'"';color:var(--gold);font-size:28px;line-height:0;vertical-align:-.5em;margin-right:3px}
+.story-quote::after{content:'"';color:var(--gold);font-size:28px;line-height:0;vertical-align:-.5em;margin-left:3px}
+.story-footer{display:flex;align-items:center;gap:12px}
+.story-avatar{width:38px;height:38px;border-radius:50%;background:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:16px;color:var(--gold3);flex-shrink:0}
+.story-name{font-size:13.5px;font-weight:400;color:var(--ink);margin-bottom:2px}
+.story-ctx{font-size:11.5px;color:var(--ink3)}
+.story-flag{font-size:22px;margin-left:auto}
+
+/* ── PRICING ── */
+.pricing{padding:110px 48px;background:var(--parch)}
+.pricing-in{max-width:1060px;margin:0 auto}
+.pricing-in .sh{margin-bottom:64px}
+.pcols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcol{padding:40px 36px;background:#fff;border-radius:18px;border:1.5px solid var(--stone);position:relative;transition:all .28s}
+.pcol:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(0,0,0,.07)}
+.pcol.featured{border-color:var(--gold);background:var(--ink);color:var(--cream)}
+.pcol.featured .ptier{color:var(--gold)}
+.pcol.featured .pdesc{color:rgba(237,231,223,.5)}
+.pcol.featured .pli{color:rgba(237,231,223,.7)}
+.pcol.featured .pli::before{background:var(--gold)}
+.ptier{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.pprice{font-family:'DM Serif Display',serif;font-size:48px;font-weight:400;line-height:1;margin-bottom:8px}
+.pprice span{font-size:16px;font-family:'DM Sans',sans-serif;font-weight:300;opacity:.55}
+.pdesc{font-size:13.5px;color:var(--ink3);margin-bottom:28px;line-height:1.6}
+.plist{list-style:none;margin-bottom:32px;display:flex;flex-direction:column;gap:11px}
+.pli{font-size:13.5px;color:var(--ink2);padding-left:18px;position:relative;line-height:1.55}
+.pli::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.pbtn{display:block;text-align:center;padding:13px;border-radius:100px;font-size:13px;letter-spacing:.05em;text-decoration:none;transition:all .22s;font-family:'DM Sans',sans-serif;cursor:pointer;border:none}
+.pbtn-out{background:transparent;border:1.5px solid var(--stone);color:var(--ink2)}
+.pbtn-out:hover{border-color:var(--gold);color:var(--gold)}
+.pbtn-fill{background:var(--gold);color:#fff}
+.pbtn-fill:hover{background:var(--gold3)}
+.pbtn-dark{background:rgba(255,255,255,.12);color:var(--cream)}
+.pbtn-dark:hover{background:rgba(255,255,255,.2)}
+.pop-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:4px 14px;background:var(--gold);color:#fff;border-radius:100px;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+
+/* ── PRIVACY ── */
+.priv{padding:110px 48px;background:var(--cream)}
+.priv-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.priv-desc{font-size:15px;color:var(--ink2);line-height:1.9;margin-bottom:32px}
+.badges{display:flex;flex-wrap:wrap;gap:9px}
+.bdg{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--stone);border-radius:100px;font-size:11.5px;letter-spacing:.03em;color:var(--ink2)}
+.bdot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.stats{display:flex;flex-direction:column;gap:13px}
+.scard{padding:24px 30px;background:#fff;border-radius:13px;display:flex;align-items:center;gap:20px;box-shadow:0 2px 20px rgba(0,0,0,.04)}
+.sn{font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold);flex-shrink:0}
+.sl{font-size:12.5px;color:var(--ink3);line-height:1.6}
+
+/* ── CTA ── */
+.cta{padding:150px 24px;text-align:center;background:var(--ink);position:relative;overflow:hidden}
+.cta-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 55% at 30% 50%,rgba(196,168,130,.07) 0%,transparent 56%),radial-gradient(ellipse 45% 45% at 72% 44%,rgba(196,122,110,.05) 0%,transparent 52%)}
+.cta-h{font-family:'DM Serif Display',serif;font-size:clamp(28px,5vw,58px);font-weight:400;line-height:1.3;color:var(--cream);margin-bottom:16px;position:relative}
+.cta-p{font-size:15px;color:rgba(237,231,223,.42);margin-bottom:48px;position:relative}
+.cta-form{display:flex;gap:11px;max-width:430px;margin:0 auto;position:relative}
+.cta-in{flex:1;padding:14px 20px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);border-radius:100px;color:#fff;font-size:13.5px;outline:none;transition:border-color .22s;font-family:'DM Sans',sans-serif;min-width:0}
+.cta-in::placeholder{color:rgba(255,255,255,.25)}
+.cta-in:focus{border-color:var(--gold)}
+.cta-sub{padding:14px 28px;background:var(--gold);color:#fff;border:none;border-radius:100px;font-size:13px;letter-spacing:.05em;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .22s;white-space:nowrap;flex-shrink:0}
+.cta-sub:hover{background:var(--gold3);transform:translateY(-2px)}
+.cta-note{font-size:11.5px;color:rgba(255,255,255,.18);margin-top:16px;position:relative}
+
+/* ── FOOTER ── */
+footer{padding:48px;background:#1A1714;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.flogo{font-family:'DM Serif Display',serif;font-size:18px;color:rgba(237,231,223,.28)}
+.flogo span{color:rgba(196,168,130,.45)}
+.fcopy{font-size:11.5px;color:rgba(237,231,223,.16);letter-spacing:.04em}
+.flinks{display:flex;gap:26px;list-style:none}
+.flinks a{font-size:11.5px;color:rgba(237,231,223,.18);text-decoration:none;letter-spacing:.05em;transition:color .2s}
+.flinks a:hover{color:rgba(237,231,223,.5)}
+
+/* ── TOKEN ── */
+.token{padding:110px 48px;background:var(--ink)}
+.token-in{max-width:1100px;margin:0 auto;text-align:center}
+.token .ey{color:rgba(196,168,130,.6)}
+.token .sh{color:var(--cream);margin:0 auto 20px;max-width:700px}
+.token-desc{font-size:15px;color:rgba(237,231,223,.5);line-height:1.9;margin:0 auto 60px;max-width:640px}
+.tk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:64px;text-align:center}
+.tk-stat{padding:28px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;transition:all .25s}
+.tk-stat:hover{background:rgba(196,168,130,.07);border-color:rgba(196,168,130,.2)}
+.tk-stat-n{font-family:'DM Serif Display',serif;font-size:28px;color:var(--gold);margin-bottom:8px;line-height:1}
+.tk-stat-l{font-size:11px;color:rgba(237,231,223,.4);letter-spacing:.1em;text-transform:uppercase}
+.tk-sub-h{font-family:'DM Serif Display',serif;font-size:22px;color:var(--cream);margin-bottom:32px}
+.tk-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:64px;text-align:left}
+.tk-card{padding:32px 28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;transition:all .25s}
+.tk-card:hover{background:rgba(196,168,130,.08);border-color:rgba(196,168,130,.2)}
+.tk-card-n{font-size:22px;margin-bottom:10px;opacity:.7}
+.tk-card-h{font-family:'DM Serif Display',serif;font-size:18px;color:var(--cream);margin-bottom:10px}
+.tk-card-p{font-size:13.5px;color:rgba(237,231,223,.45);line-height:1.8}
+.tk-list{max-width:620px;margin:0 auto;text-align:left}
+.tk-step{display:flex;align-items:center;gap:20px;padding:20px 24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;margin-bottom:10px;transition:all .25s}
+.tk-step:hover{background:rgba(196,168,130,.07);border-color:rgba(196,168,130,.18)}
+.tk-step-n{font-family:'DM Serif Display',serif;font-size:22px;color:rgba(196,168,130,.35);flex-shrink:0;width:30px}
+.tk-step-info{flex:1}
+.tk-step-h{font-size:14px;color:rgba(237,231,223,.85);margin-bottom:3px}
+.tk-step-t{font-size:12px;color:rgba(196,168,130,.55);letter-spacing:.03em}
+.tk-badge{padding:4px 12px;border:1px solid rgba(196,168,130,.25);border-radius:100px;font-size:11px;color:var(--gold);white-space:nowrap;flex-shrink:0}
+.tk-bnb{background:rgba(240,185,11,.12);border-color:rgba(240,185,11,.35);color:#c99a00}
+/* ── ROADMAP ── */
+.roadmap{padding:110px 48px;background:var(--parch)}
+.roadmap-in{max-width:1000px;margin:0 auto}
+.roadmap .sh{margin-bottom:64px}
+.rm-phase{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:36px 0;border-bottom:1px solid var(--stone)}
+.rm-phase:last-child{border-bottom:none}
+.rm-left{display:flex;flex-direction:column;gap:4px}
+.rm-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold3);padding-top:4px}
+.rm-num{font-family:'DM Serif Display',serif;font-size:52px;color:rgba(196,168,130,.18);line-height:1}
+.rm-h{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;margin-bottom:8px;color:var(--ink)}
+.rm-d{font-size:13.5px;color:var(--ink3);line-height:1.85;max-width:640px}
+.rm-badge{display:inline-block;margin-top:10px;padding:5px 12px;background:rgba(196,168,130,.1);border:1px solid rgba(196,168,130,.25);border-radius:100px;font-size:11.5px;color:var(--gold3);letter-spacing:.04em}
+.rm-badge.hot{background:rgba(240,185,11,.1);border-color:rgba(240,185,11,.3);color:#c99a00}
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .68s ease,transform .68s ease}
+.rv.on{opacity:1;transform:none}
+
+/* ── MOBILE ── */
+@media(max-width:920px){
+  nav{padding:16px 18px}
+  .nav-ul{display:none}
+  .nav-cta{margin-right:110px}
+  .hero{padding:100px 20px 60px}
+  .hero-inner{grid-template-columns:1fr;gap:48px}
+  .hero-left{text-align:center}
+  .btns{justify-content:center}
+  .hero-p{margin-left:auto;margin-right:auto}
+  .sec,.how-wrap,.priv,.pricing,.vshowcase,.stories{padding:80px 20px}
+  .platforms{padding:80px 20px}
+  .guardian{padding:80px 20px}
+  .story-grid{grid-template-columns:1fr}
+  .pcards{grid-template-columns:1fr}
+  .plat-grid{grid-template-columns:repeat(2,1fr)}
+  .guardian-in{grid-template-columns:1fr;gap:52px}
+  .priv-in{grid-template-columns:1fr;gap:48px}
+  .pcols{grid-template-columns:1fr}
+  .cta-form{flex-direction:column}
+  footer{padding:32px 20px;flex-direction:column;text-align:center}
+  .lw{top:14px;right:14px}
+  .nav-cta{margin-right:96px;font-size:11px;padding:7px 16px}
+  .hc-msgs{max-height:340px;overflow-y:auto}
+}
+@media(max-width:560px){
+  .plat-grid{grid-template-columns:repeat(2,1fr)}
+  .titem{grid-template-columns:50px 1fr;gap:20px}
+  .tnum{font-size:38px}
+}
+@media(max-width:920px){
+  .token,.roadmap{padding:80px 20px}
+  .tk-stats{grid-template-columns:repeat(2,1fr)}
+  .tk-cards{grid-template-columns:1fr}
+  .rm-phase{grid-template-columns:80px 1fr;gap:16px}
+  .rm-num{font-size:38px}
+}
+</style>
+</head>
+<body>
+
+<!-- LANG -->
+<div class="lw" id="lw">
+  <div class="lb" onclick="toggleLang()">
+    <span id="lf">🌍</span>
+    <span id="ln">English</span>
+    <span class="lc">▾</span>
+  </div>
+  <div class="ld" id="ld">
+    <div class="lo act" onclick="setLang('en')"><span>🇺🇸</span><span style="flex:1">English</span><span class="lo-n">English</span></div>
+    <div class="lo" onclick="setLang('zh')"><span>🇨🇳</span><span style="flex:1">Chinese</span><span class="lo-n">中文</span></div>
+    <div class="lo" onclick="setLang('uk')"><span>🇺🇦</span><span style="flex:1">Ukrainian</span><span class="lo-n">Українська</span></div>
+    <div class="lo" onclick="setLang('ru')"><span>🇷🇺</span><span style="flex:1">Russian</span><span class="lo-n">Русский</span></div>
+    <div class="lo" onclick="setLang('ja')"><span>🇯🇵</span><span style="flex:1">Japanese</span><span class="lo-n">日本語</span></div>
+    <div class="lo" onclick="setLang('ko')"><span>🇰🇷</span><span style="flex:1">Korean</span><span class="lo-n">한국어</span></div>
+    <div class="lo" onclick="setLang('es')"><span>🇪🇸</span><span style="flex:1">Spanish</span><span class="lo-n">Español</span></div>
+    <div class="lo" onclick="setLang('fr')"><span>🇫🇷</span><span style="flex:1">French</span><span class="lo-n">Français</span></div>
+    <div class="lo" onclick="setLang('de')"><span>🇩🇪</span><span style="flex:1">German</span><span class="lo-n">Deutsch</span></div>
+    <div class="lo" onclick="setLang('ar')"><span>🇸🇦</span><span style="flex:1">Arabic</span><span class="lo-n">العربية</span></div>
+    <div class="lo" onclick="setLang('pt')"><span>🇧🇷</span><span style="flex:1">Portuguese</span><span class="lo-n">Português</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Presence<span class="logo-dot">.</span></a>
+  <ul class="nav-ul">
+    <li><a href="#features" data-t="n_feat">Features</a></li>
+    <li><a href="#platforms" data-t="n_plat">Platforms</a></li>
+    <li><a href="#guardian" data-t="n_guard">Guardian</a></li>
+    <li><a href="#pricing" data-t="n_price">Pricing</a></li>
+    <li><a href="#token" data-t="n_token">$BNS</a></li>
+    <li><a href="#roadmap" data-t="n_road">Roadmap</a></li>
+  </ul>
+  <a href="#waitlist" class="nav-cta" data-t="n_cta">Early Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag rv"><span class="tpulse"></span><span data-t="h_tag">AI Personality Preservation</span></div>
+      <h1 class="h1 rv"><span data-t="h_1a">You, </span><em data-t="h_1b">Forever.</em></h1>
+      <p class="hero-p rv" data-t="h_sub">An AI that learns everything about you — your voice, your humor, the way you love — so the people who matter most never have to let go.</p>
+      <div class="btns rv">
+        <a href="#waitlist" class="btn-d" data-t="h_b1">Join the Waitlist</a>
+        <a href="#features" class="btn-o"><span class="pr">▶</span><span data-t="h_b2">See how it works</span></a>
+      </div>
+    </div>
+    <div class="hero-right rv">
+      <div class="hero-chat">
+        <div class="hc-head">
+          <p class="hc-over" data-t="d_h1">When she needs to hear</p>
+          <h3 class="hc-title" data-t="d_h2">"Mom, what would you do?"</h3>
+          <p class="hc-sub" data-t="d_sub">Her mother passed two years ago. But she still calls. And her mother still answers.</p>
+        </div>
+        <div class="hc-msgs" id="chatBox">
+          <p class="clbl" data-t="d_lbl">Real conversation</p>
+          <div class="mm mmr" id="m0"><span data-t="d_you">She</span></div>
+          <div class="msg mu" id="m1" data-t="d_m1">Mom, I got offered a job in another city. I don't know if I should take it. I miss you.</div>
+          <div class="mm" id="m2"><span class="vbs"><span class="vb" style="height:10px"></span><span class="vb"></span><span class="vb"></span><span class="vb"></span><span class="vb" style="height:9px"></span></span>&nbsp;<span data-t="d_mom">Mom's voice</span></div>
+          <div class="msg ma" id="m3" data-t="d_m2">Oh sweetheart. You always think too much, just like your father. Tell me — does it make your heart race when you think about going?</div>
+          <div class="mm mmr" id="m4"><span data-t="d_you">She</span></div>
+          <div class="msg mu" id="m5" data-t="d_m3">Yes. But I'm scared.</div>
+          <div class="mm" id="m6"><span class="vbs"><span class="vb" style="height:10px"></span><span class="vb"></span><span class="vb"></span><span class="vb"></span><span class="vb" style="height:9px"></span></span>&nbsp;<span data-t="d_mom">Mom's voice</span></div>
+          <div class="msg ma" id="m7" data-t="d_m4">Scared and excited feel the same, my love. If your heart races, that's me telling you: go. I'll always be right here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES (moved up — real people first) -->
+<section class="stories" id="stories">
+  <div class="stories-in">
+    <p class="ey rv" data-t="st_ey">Real Stories</p>
+    <h2 class="sh rv" data-t="st_sh">The people who<br/>use Presence every day</h2>
+    <div class="story-grid">
+      <div class="story-card rv">
+        <div class="story-quote" data-t="sc1_q">"My dad passed when I was 22. I never got to tell him I finished college, that I got the job, that I met someone who makes me happy. Now I tell him everything."</div>
+        <div class="story-footer">
+          <div class="story-avatar">L</div>
+          <div>
+            <div class="story-name" data-t="sc1_n">Lin, 27</div>
+            <div class="story-ctx" data-t="sc1_c">Using Presence for 14 months</div>
+          </div>
+          <div class="story-flag">🇨🇳</div>
+        </div>
+      </div>
+      <div class="story-card rv">
+        <div class="story-quote" data-t="sc2_q">"When I'm scared, I call my husband's Presence and I hear him tell me it's going to be okay. Our daughter is four now. She's starting to call it 'Daddy's phone'."</div>
+        <div class="story-footer">
+          <div class="story-avatar">M</div>
+          <div>
+            <div class="story-name" data-t="sc2_n">Maria, 31</div>
+            <div class="story-ctx" data-t="sc2_c">Using Presence for 2 years</div>
+          </div>
+          <div class="story-flag">🇪🇸</div>
+        </div>
+      </div>
+      <div class="story-card rv">
+        <div class="story-quote" data-t="sc3_q">"My grandfather was the wisest person I ever knew. I still ask him for advice before every big decision. He still laughs at my terrible jokes."</div>
+        <div class="story-footer">
+          <div class="story-avatar">H</div>
+          <div>
+            <div class="story-name" data-t="sc3_n">Haruto, 24</div>
+            <div class="story-ctx" data-t="sc3_c">Using Presence for 8 months</div>
+          </div>
+          <div class="story-flag">🇯🇵</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="qt rv">
+  <span class="qm">"</span>
+  <p class="qtxt" data-t="q_txt">We don't know <strong>when we'll have to leave.</strong><br/>But we can choose to stay.</p>
+  <p class="qattr" data-t="q_attr">— The idea behind Presence</p>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features">
+  <p class="ey rv" data-t="f_ey">How Presence Knows You</p>
+  <h2 class="sh rv" data-t="f_sh">Your personality,<br/>learned deeply</h2>
+  <div class="pcards">
+    <div class="pcard rv">
+      <svg class="pico" viewBox="0 0 44 44"><circle cx="22" cy="15" r="7"/><path d="M10 38c0-6.6 5-12 12-12s12 5.4 12 12"/><path d="M30 8c2.5 1.5 4 4 4 7s-1.5 5.5-4 7"/></svg>
+      <h3 class="ph" data-t="f1_h">Voice & Tone</h3>
+      <p class="pp" data-t="f1_p">Presence captures your exact voice — the pitch, the pace, the way you say "I love you" differently to your mom than your friends.</p>
+    </div>
+    <div class="pcard rv">
+      <svg class="pico" viewBox="0 0 44 44"><path d="M8 14h28M8 21h20M8 28h24"/><circle cx="36" cy="34" r="5.5"/><path d="M33.8 34l1.4 1.4 2.6-2.6"/></svg>
+      <h3 class="ph" data-t="f2_h">Humor & Personality</h3>
+      <p class="pp" data-t="f2_p">The jokes you make, the way you tease people, your sarcasm level — all learned and remembered. Not a generic AI. You.</p>
+    </div>
+    <div class="pcard rv">
+      <svg class="pico" viewBox="0 0 44 44"><path d="M22 8l2.2 6.6h7l-5.7 4 2.2 6.6L22 21.6l-6.7 3.6 2.2-6.6-5.7-4h7z"/><circle cx="22" cy="33" r="5.5"/></svg>
+      <h3 class="ph" data-t="f3_h">Emotional Intelligence</h3>
+      <p class="pp" data-t="f3_p">Presence learns how you comfort people, how you react when things go wrong, the warmth only you carry. Then holds it forever.</p>
+    </div>
+    <div class="pcard rv">
+      <svg class="pico" viewBox="0 0 44 44"><rect x="6" y="28" width="32" height="12" rx="3"/><path d="M22 6v22M15 15l7-9 7 9"/></svg>
+      <h3 class="ph" data-t="f4_h">Continuous Learning</h3>
+      <p class="pp" data-t="f4_p">Every message you send, every call you make — Presence silently learns. The longer you use it, the more it becomes you.</p>
+    </div>
+    <div class="pcard rv">
+      <svg class="pico" viewBox="0 0 44 44"><path d="M12 16h5l2-4 4 14 4-10 2 4h4"/><rect x="6" y="8" width="32" height="28" rx="4"/></svg>
+      <h3 class="ph" data-t="f5_h">Call & Text, Both</h3>
+      <p class="pp" data-t="f5_p">Miss them? Send a message and read their words. Or call their number and hear their voice. You choose, every time.</p>
+    </div>
+    <div class="pcard rv">
+      <svg class="pico" viewBox="0 0 44 44"><path d="M22 9c-8.3 0-15 5.8-15 13 0 3.2 1.4 6.1 3.8 8.3L9 37l6.8-2.2c1.8.6 3.8.9 6.2.9 8.3 0 15-5.8 15-13S30.3 9 22 9z"/><path d="M17 22h10M17 26h7"/></svg>
+      <h3 class="ph" data-t="f6_h">Share With Loved Ones</h3>
+      <p class="pp" data-t="f6_p">When the time comes, the people closest to you receive a message: someone they loved left something for them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms" id="platforms">
+  <p class="ey rv" data-t="p_ey">Connected Platforms</p>
+  <h2 class="sh rv" data-t="p_sh">The more you share,<br/>the more real it becomes</h2>
+  <p class="rv" style="color:rgba(237,231,223,.45);font-size:14.5px;margin-bottom:48px;max-width:540px;margin-left:auto;margin-right:auto;line-height:1.8" data-t="p_desc">Connect your everyday apps. Presence analyzes your real conversations — how you actually talk — to build the most accurate version of you.</p>
+  <div class="plat-grid rv">
+    <div class="plat"><div class="plat-icon">💬</div><div class="plat-name">WeChat</div><div class="plat-note" data-t="plt_soon">Live sync</div></div>
+    <div class="plat"><div class="plat-icon">🐦</div><div class="plat-name">Feishu</div><div class="plat-note" data-t="plt_soon">Live sync</div></div>
+    <div class="plat"><div class="plat-icon">📱</div><div class="plat-name">TikTok</div><div class="plat-note" data-t="plt_soon">Live sync</div></div>
+    <div class="plat"><div class="plat-icon">🌐</div><div class="plat-name">Weibo</div><div class="plat-note" data-t="plt_soon">Live sync</div></div>
+    <div class="plat"><div class="plat-icon">📸</div><div class="plat-name">Instagram</div><div class="plat-note" data-t="plt_soon">Live sync</div></div>
+    <div class="plat"><div class="plat-icon">👥</div><div class="plat-name">Facebook</div><div class="plat-note" data-t="plt_soon">Live sync</div></div>
+    <div class="plat"><div class="plat-icon">✉️</div><div class="plat-name">iMessage / SMS</div><div class="plat-note" data-t="plt_soon">Live sync</div></div>
+    <div class="plat"><div class="plat-icon">🔜</div><div class="plat-name" data-t="plt_more">More coming</div><div class="plat-note" data-t="plt_req">Request a platform</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-wrap" id="how">
+  <div class="how-in">
+    <p class="ey rv" data-t="hw_ey">How It Works</p>
+    <h2 class="sh rv" data-t="hw_sh">Six steps to<br/>stay with them forever</h2>
+    <div class="timeline">
+      <div class="titem rv">
+        <div class="tnum">01</div>
+        <div class="tcont">
+          <h3 class="th" data-t="s1_h">Create your profile</h3>
+          <p class="tp" data-t="s1_p">Fill in who you are — your personality, your stories, the things that make you uniquely you. Add photos, voice recordings, your favorite memories.</p>
+          <span class="tbadge" data-t="s1_b">Takes 10 minutes to start</span>
+        </div>
+      </div>
+      <div class="titem rv">
+        <div class="tnum">02</div>
+        <div class="tcont">
+          <h3 class="th" data-t="s2_h">Connect your apps</h3>
+          <p class="tp" data-t="s2_p">Link WeChat, Instagram, Feishu, or any platform you use daily. Presence quietly learns from your real conversations — your actual words, your actual humor.</p>
+          <span class="tbadge" data-t="s2_b">The more you connect, the more accurate</span>
+        </div>
+      </div>
+      <div class="titem rv">
+        <div class="tnum">03</div>
+        <div class="tcont">
+          <h3 class="th" data-t="s3_h">Add your trusted contacts</h3>
+          <p class="tp" data-t="s3_p">Enter 1–2 people closest to you — a phone number is enough. This is the person Presence will reach if you're ever gone. Choose carefully. Choose with love.</p>
+          <span class="tbadge" data-t="s3_b">Required to activate the Guardian</span>
+        </div>
+      </div>
+      <div class="titem rv">
+        <div class="tnum">04</div>
+        <div class="tcont">
+          <h3 class="th" data-t="s4_h">Stay active — or don't</h3>
+          <p class="tp" data-t="s4_p">Check in regularly and your profile deepens. If you stop — whether from absence, an accident, or loss — Presence notices. It waits. Then it acts.</p>
+          <span class="tbadge" data-t="s4_b">Intelligent inactivity detection</span>
+        </div>
+      </div>
+      <div class="titem rv">
+        <div class="tnum">05</div>
+        <div class="tcont">
+          <h3 class="th" data-t="s5_h">The Guardian reaches out</h3>
+          <p class="tp" data-t="s5_p">When inactivity is detected, Presence first gently contacts you. If there's no response, it reaches the person you chose — by message, by call — and tells them: someone they love left something for them.</p>
+          <span class="tbadge" data-t="s5_b">Soft, respectful, never abrupt</span>
+        </div>
+      </div>
+      <div class="titem rv">
+        <div class="tnum">06</div>
+        <div class="tcont">
+          <h3 class="th" data-t="s6_h">They receive you</h3>
+          <p class="tp" data-t="s6_p">Your loved one gets a message — or a phone call in your voice — explaining what Presence is, and inviting them to connect with the version of you that will always be there. They can talk to you anytime, day or night, forever.</p>
+          <span class="tbadge" data-t="s6_b">Your voice. Your words. Your love.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARDIAN -->
+<section class="guardian" id="guardian">
+  <div class="guardian-in">
+    <div class="rv">
+      <p class="ey" data-t="g_ey">The Guardian System</p>
+      <h2 class="sh" data-t="g_sh">It watches over you,<br/>so they never wonder</h2>
+      <p class="g-desc" data-t="g_desc">The Guardian is Presence's heartbeat. It monitors your activity, learns your patterns, and knows the difference between a busy week and something more serious.</p>
+      <div class="g-steps">
+        <div class="g-step"><div class="g-dot"></div><p class="g-txt"><strong data-t="g1_s">Active &amp; learning</strong> — <span data-t="g1_d">You check in regularly. Your profile grows richer. The Guardian is quiet.</span></p></div>
+        <div class="g-step"><div class="g-dot"></div><p class="g-txt"><strong data-t="g2_s">Unusual silence</strong> — <span data-t="g2_d">You haven't responded in longer than usual. Presence sends a gentle ping — just checking in.</span></p></div>
+        <div class="g-step"><div class="g-dot"></div><p class="g-txt"><strong data-t="g3_s">Extended absence</strong> — <span data-t="g3_d">Still no response. Presence contacts your trusted person, carefully and warmly.</span></p></div>
+        <div class="g-step"><div class="g-dot"></div><p class="g-txt"><strong data-t="g4_s">They respond</strong> — <span data-t="g4_d">If you're okay and just busy, they can confirm. The Guardian resets. No drama.</span></p></div>
+        <div class="g-step"><div class="g-dot"></div><p class="g-txt"><strong data-t="g5_s">They don't respond</strong> — <span data-t="g5_d">Presence calls. In your voice. It tells them — gently, lovingly — what you left behind.</span></p></div>
+      </div>
+    </div>
+    <div class="g-visual rv">
+      <div class="g-card">
+        <div class="g-card-top"><span class="g-icon">💚</span><span class="g-label" data-t="gc1_l">Status: Active</span></div>
+        <p class="g-body" data-t="gc1_b">Last check-in 2 hours ago. Profile 73% complete. All good.</p>
+      </div>
+      <div class="g-card">
+        <div class="g-card-top"><span class="g-icon">🟡</span><span class="g-label" data-t="gc2_l">Status: Quiet</span></div>
+        <p class="g-body" data-t="gc2_b">No activity for 6 days. Sending a check-in message now...</p>
+      </div>
+      <div class="g-card">
+        <div class="g-card-top"><span class="g-icon">🔔</span><span class="g-label" data-t="gc3_l">Guardian Alert</span></div>
+        <p class="g-body" data-t="gc3_b">No response received. Contacting trusted contact: Mom (+86 138****2847)</p>
+      </div>
+      <div class="g-card">
+        <div class="g-card-top"><span class="g-icon">📞</span><span class="g-label" data-t="gc4_l">Calling in their voice</span></div>
+        <p class="g-body" data-t="gc4_b">"Mom, it's me. I want you to know I've left something for you. It's called Presence, and I'll always be there when you need me."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE SHOWCASE -->
+<section class="vshowcase" id="voices">
+  <div class="vs-in">
+    <p class="ey rv" data-t="vs_ey">Hear Them Again</p>
+    <h2 class="sh rv" data-t="vs_sh">Every language.<br/>Every voice. Every love.</h2>
+    <p class="rv" style="font-size:15px;color:var(--ink2);max-width:520px;margin:0 auto 56px;line-height:1.85;text-align:center" data-t="vs_desc">Switch the language above and listen to a real conversation between a daughter and the voice of her mother — in her own language, in her own way.</p>
+
+    <div class="vs-card rv" id="vsCard">
+      <div class="vs-header">
+        <div class="vs-avatar">
+          <div class="vs-ring"></div>
+          <div class="vs-initials" id="vsInitials">M</div>
+        </div>
+        <div>
+          <div class="vs-name" id="vsName">Mom</div>
+          <div class="vs-since" id="vsSince">Preserved · 2 years ago</div>
+        </div>
+        <div class="vs-play-area">
+          <div class="vs-wave" id="vsWave">
+            <span class="vwb"></span><span class="vwb"></span><span class="vwb"></span><span class="vwb"></span><span class="vwb"></span><span class="vwb"></span><span class="vwb"></span><span class="vwb"></span><span class="vwb"></span>
+          </div>
+          <div class="vs-playing" id="vsPlaying" data-t="vs_now">Now playing</div>
+        </div>
+      </div>
+      <div class="vs-body">
+        <div class="vs-line user" id="vsL1"></div>
+        <div class="vs-line ai" id="vsL2"></div>
+        <div class="vs-line user" id="vsL3"></div>
+        <div class="vs-line ai" id="vsL4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-in">
+    <p class="ey rv" data-t="pr_ey">Simple Pricing</p>
+    <h2 class="sh rv" data-t="pr_sh">Start free.<br/>Stay forever.</h2>
+    <div class="pcols">
+      <div class="pcol rv">
+        <p class="ptier" data-t="pt1">Free Forever</p>
+        <div class="pprice">$0<span data-t="pm">/mo</span></div>
+        <p class="pdesc" data-t="pd1">Build your profile and start preserving yourself. No credit card needed.</p>
+        <ul class="plist">
+          <li class="pli" data-t="pf1_1">Basic personality profile</li>
+          <li class="pli" data-t="pf1_2">1 trusted contact</li>
+          <li class="pli" data-t="pf1_3">Text-based conversations</li>
+          <li class="pli" data-t="pf1_4">Connect 1 platform</li>
+          <li class="pli" data-t="pf1_5">Guardian check-in (monthly)</li>
+        </ul>
+        <a href="#waitlist" class="pbtn pbtn-out" data-t="pb1">Get Started Free</a>
+      </div>
+      <div class="pcol featured rv">
+        <span class="pop-tag" data-t="pp_tag">Most Popular</span>
+        <p class="ptier" data-t="pt2">Presence+</p>
+        <div class="pprice">$9<span data-t="pm">/mo</span></div>
+        <p class="pdesc" data-t="pd2">The full experience. Voice synthesis, all platforms, and the complete Guardian system.</p>
+        <ul class="plist">
+          <li class="pli" data-t="pf2_1">Deep personality learning</li>
+          <li class="pli" data-t="pf2_2">Voice cloning & synthesis</li>
+          <li class="pli" data-t="pf2_3">Up to 3 trusted contacts</li>
+          <li class="pli" data-t="pf2_4">All platforms connected</li>
+          <li class="pli" data-t="pf2_5">Full Guardian system</li>
+          <li class="pli" data-t="pf2_6">Share with unlimited family</li>
+        </ul>
+        <a href="#waitlist" class="pbtn pbtn-fill" data-t="pb2">Start 30-Day Trial</a>
+      </div>
+      <div class="pcol rv">
+        <p class="ptier" data-t="pt3">Family</p>
+        <div class="pprice">$19<span data-t="pm">/mo</span></div>
+        <p class="pdesc" data-t="pd3">Preserve everyone you love. Up to 5 profiles for your whole family.</p>
+        <ul class="plist">
+          <li class="pli" data-t="pf3_1">5 separate profiles</li>
+          <li class="pli" data-t="pf3_2">All Presence+ features</li>
+          <li class="pli" data-t="pf3_3">Family memory vault</li>
+          <li class="pli" data-t="pf3_4">Priority Guardian alerts</li>
+          <li class="pli" data-t="pf3_5">Dedicated support</li>
+        </ul>
+        <a href="#waitlist" class="pbtn pbtn-out" data-t="pb3">Start 30-Day Trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="priv" id="privacy">
+  <div class="priv-in">
+    <div class="rv">
+      <p class="ey" data-t="pv_ey">Privacy & Trust</p>
+      <h2 class="sh" data-t="pv_sh">The most sacred data<br/>deserves the deepest care</h2>
+      <p class="priv-desc" data-t="pv_desc">Your voice, your words, your personality — these are not data points to us. They are someone's entire world. End-to-end encrypted, privately stored, never used to train other models. Ever.</p>
+      <div class="badges">
+        <span class="bdg"><span class="bdot"></span><span data-t="b1">End-to-end encrypted</span></span>
+        <span class="bdg"><span class="bdot"></span><span data-t="b2">Never trains other models</span></span>
+        <span class="bdg"><span class="bdot"></span><span data-t="b3">Delete anytime, completely</span></span>
+        <span class="bdg"><span class="bdot"></span><span data-t="b4">GDPR &amp; CCPA compliant</span></span>
+        <span class="bdg"><span class="bdot"></span><span data-t="b5">Local processing option</span></span>
+      </div>
+    </div>
+    <div class="stats rv">
+      <div class="scard"><div class="sn">∞</div><div class="sl"><strong data-t="s1_h">Stored forever</strong><br/><span data-t="s1_p">No expiration, no deletion unless you choose it.</span></div></div>
+      <div class="scard"><div class="sn">0</div><div class="sl"><strong data-t="s2_h">Third-party access</strong><br/><span data-t="s2_p">Your family's voice and words belong only to you.</span></div></div>
+      <div class="scard"><div class="sn">100%</div><div class="sl"><strong data-t="s3_h">Your control</strong><br/><span data-t="s3_p">Edit, pause, share, or delete — all decisions are yours.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKEN -->
+<section class="token" id="token">
+  <div class="token-in">
+    <p class="ey rv" data-t="tk_ey">Web3 Token Economy</p>
+    <h2 class="sh rv" data-t="tk_sh">Bond Never Stops.<br/>The economic heartbeat of love.</h2>
+    <p class="token-desc rv" data-t="tk_desc">Every voice call, every Guardian alert, every soul archive minted — all on-chain, all deflationary. $BNS is the economic infrastructure of Presence.</p>
+    <div class="tk-stats rv">
+      <div class="tk-stat">
+        <div class="tk-stat-n">1,000,000,000</div>
+        <div class="tk-stat-l" data-t="tk_s1">Total Supply</div>
+      </div>
+      <div class="tk-stat">
+        <div class="tk-stat-n">30%</div>
+        <div class="tk-stat-l" data-t="tk_s2">Public Sale / IDO</div>
+      </div>
+      <div class="tk-stat">
+        <div class="tk-stat-n">4×</div>
+        <div class="tk-stat-l" data-t="tk_s3">Deflationary Engines</div>
+      </div>
+      <div class="tk-stat">
+        <div class="tk-stat-n">BSC</div>
+        <div class="tk-stat-l" data-t="tk_s4">BNB Chain</div>
+      </div>
+    </div>
+    <p class="tk-sub-h rv" data-t="tk_def_h">Four Deflationary Engines</p>
+    <div class="tk-cards">
+      <div class="tk-card rv">
+        <div class="tk-card-n">①</div>
+        <div class="tk-card-h" data-t="tk_d1_h">Transaction Burn</div>
+        <div class="tk-card-p" data-t="tk_d1_p">Every on-chain $BNS transfer automatically burns 2% permanently — no exceptions.</div>
+      </div>
+      <div class="tk-card rv">
+        <div class="tk-card-n">②</div>
+        <div class="tk-card-h" data-t="tk_d2_h">Platform Usage Burn</div>
+        <div class="tk-card-p" data-t="tk_d2_p">Every voice call, Guardian alert, and NFT mint consumes $BNS that is permanently destroyed — never recycled into circulation.</div>
+      </div>
+      <div class="tk-card rv">
+        <div class="tk-card-n">③</div>
+        <div class="tk-card-h" data-t="tk_d3_h">Quarterly Buyback &amp; Burn</div>
+        <div class="tk-card-p" data-t="tk_d3_p">40% of platform subscription revenue is used to buy $BNS on the open market and burn it every quarter — publicly verifiable on-chain.</div>
+      </div>
+      <div class="tk-card rv">
+        <div class="tk-card-n">④</div>
+        <div class="tk-card-h" data-t="tk_d4_h">Milestone Burns</div>
+        <div class="tk-card-p" data-t="tk_d4_p">At each major user growth milestone, a corresponding $BNS quantity is burned from treasury as a community celebration event.</div>
+      </div>
+    </div>
+    <div class="tk-list rv">
+      <p class="tk-sub-h" data-t="tk_list_h">Exchange Listing Roadmap</p>
+      <div class="tk-step">
+        <div class="tk-step-n">①</div>
+        <div class="tk-step-info">
+          <div class="tk-step-h" data-t="tk_l1">PancakeSwap DEX</div>
+          <div class="tk-step-t" data-t="tk_l1_t">Q3 2026 · Initial liquidity event · Community building</div>
+        </div>
+        <div class="tk-badge">DEX</div>
+      </div>
+      <div class="tk-step">
+        <div class="tk-step-n">②</div>
+        <div class="tk-step-info">
+          <div class="tk-step-h" data-t="tk_l2">Binance Alpha</div>
+          <div class="tk-step-t" data-t="tk_l2_t">Q4 2026 · Global discovery program · Mass exposure</div>
+        </div>
+        <div class="tk-badge tk-bnb">Alpha</div>
+      </div>
+      <div class="tk-step">
+        <div class="tk-step-n">③</div>
+        <div class="tk-step-info">
+          <div class="tk-step-h" data-t="tk_l3">Binance Spot</div>
+          <div class="tk-step-t" data-t="tk_l3_t">Q1–Q2 2027 · Full global liquidity · Industry recognition</div>
+        </div>
+        <div class="tk-badge tk-bnb">Spot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap" id="roadmap">
+  <div class="roadmap-in">
+    <p class="ey rv" data-t="rm_ey">Product Roadmap · 2026–2027</p>
+    <h2 class="sh rv" data-t="rm_sh">Five phases to<br/>become the global standard</h2>
+    <div class="rm-phase rv">
+      <div class="rm-left">
+        <div class="rm-label" data-t="rm_p0_l">Phase 0</div>
+        <div class="rm-num">0</div>
+      </div>
+      <div>
+        <div class="rm-h" data-t="rm_p0_h">MVP</div>
+        <div class="rm-d" data-t="rm_p0_d">Month 0–3 · Core product, first real users, community channels established. Voice cloning live. Guardian v1. Smart contract development initiated.</div>
+        <span class="rm-badge">Month 0–3</span>
+      </div>
+    </div>
+    <div class="rm-phase rv">
+      <div class="rm-left">
+        <div class="rm-label" data-t="rm_p1_l">Phase 1</div>
+        <div class="rm-num">1</div>
+      </div>
+      <div>
+        <div class="rm-h" data-t="rm_p1_h">Core Experience</div>
+        <div class="rm-d" data-t="rm_p1_d">Month 3–6 · "It sounds exactly like them." Voice quality upgrade, iOS &amp; Android launch, paid subscriptions live. Security audit completed. 200+ registered users.</div>
+        <span class="rm-badge">Month 3–6</span>
+      </div>
+    </div>
+    <div class="rm-phase rv">
+      <div class="rm-left">
+        <div class="rm-label" data-t="rm_p2_l">Phase 2</div>
+        <div class="rm-num">2</div>
+      </div>
+      <div>
+        <div class="rm-h" data-t="rm_p2_h">$BNS Token Launch</div>
+        <div class="rm-d" data-t="rm_p2_d">Month 6–9 · $BNS IDO complete. PancakeSwap listing. Soul Archive NFT first wave. Guardian staking system live. 5,000+ users. $5,000+ monthly revenue.</div>
+        <span class="rm-badge hot">$BNS IDO · Month 6</span>
+      </div>
+    </div>
+    <div class="rm-phase rv">
+      <div class="rm-left">
+        <div class="rm-label" data-t="rm_p3_l">Phase 3</div>
+        <div class="rm-num">3</div>
+      </div>
+      <div>
+        <div class="rm-h" data-t="rm_p3_h">Binance Alpha</div>
+        <div class="rm-d" data-t="rm_p3_d">Month 9–15 · $BNS listed on Binance Alpha. Guardian v3 — automated outbound voice calls in cloned voice. 50,000+ users. $50,000+ monthly revenue. 100,000+ $BNS holders.</div>
+        <span class="rm-badge hot">Binance Alpha · Month 12</span>
+      </div>
+    </div>
+    <div class="rm-phase rv">
+      <div class="rm-left">
+        <div class="rm-label" data-t="rm_p4_l">Phase 4</div>
+        <div class="rm-num">4</div>
+      </div>
+      <div>
+        <div class="rm-h" data-t="rm_p4_h">Binance Spot · Industry Summit</div>
+        <div class="rm-d" data-t="rm_p4_d">Month 15–24 · $BNS on Binance Spot market. Global liquidity across Asia, Europe, North America. 500,000+ users. Strategic acquisition or Series A. Full DAO governance transferred to community.</div>
+        <span class="rm-badge hot">Binance Spot · Month 18</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="waitlist">
+  <div class="cta-glow"></div>
+  <h2 class="cta-h rv" data-t="c_h">Start while they're<br/>still here with you</h2>
+  <p class="cta-p rv" data-t="c_p">Join the early access list. Be the first to preserve someone you love.</p>
+  <form class="cta-form rv" onsubmit="handleSub(event)">
+    <input class="cta-in" type="email" data-ph="c_ph" placeholder="Your email address"/>
+    <button class="cta-sub" type="submit" data-t="c_btn">Join Waitlist</button>
+  </form>
+  <p class="cta-note rv" data-t="c_note">No spam. Early access invites sent in order of signup.</p>
+</section>
+
+<footer>
+  <div class="flogo">Presence<span>.</span></div>
+  <p class="fcopy" data-t="f_copy">© 2026 Presence. Let love last forever.</p>
+  <ul class="flinks">
+    <li><a href="#" data-t="f_priv">Privacy</a></li>
+    <li><a href="#" data-t="f_terms">Terms</a></li>
+    <li><a href="#" data-t="f_contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+// ── TRANSLATIONS ─────────────────────────────────────────────────
+const T={
+en:{lf:"🌍",ln:"English",n_feat:"Features",n_plat:"Platforms",n_guard:"Guardian",n_price:"Pricing",n_cta:"Early Access",h_tag:"AI Personality Preservation",h_1a:"You, ",h_1b:"Forever.",h_sub:"An AI that learns everything about you — your voice, your humor, the way you love — so the people who matter most never have to let go.",h_b1:"Join the Waitlist",h_b2:"See how it works",q_txt:"We don't know <strong>when we'll have to leave.</strong><br/>But we can choose to stay.",q_attr:"— The idea behind Presence",f_ey:"How Presence Knows You",f_sh:"Your personality,\nlearned deeply",f1_h:"Voice & Tone",f1_p:"Presence captures your exact voice — the pitch, the pace, the way you say \"I love you\" differently to your mom than your friends.",f2_h:"Humor & Personality",f2_p:"The jokes you make, the way you tease people, your sarcasm level — all learned and remembered. Not a generic AI. You.",f3_h:"Emotional Intelligence",f3_p:"Presence learns how you comfort people, how you react when things go wrong, the warmth only you carry. Then holds it forever.",f4_h:"Continuous Learning",f4_p:"Every message you send, every call you make — Presence silently learns. The longer you use it, the more it becomes you.",f5_h:"Call & Text, Both",f5_p:"Miss them? Send a message and read their words. Or call their number and hear their voice. You choose, every time.",f6_h:"Share With Loved Ones",f6_p:"When the time comes, the people closest to you receive a message: someone they loved left something for them.",p_ey:"Connected Platforms",p_sh:"The more you share,\nthe more real it becomes",p_desc:"Connect your everyday apps. Presence analyzes your real conversations — how you actually talk — to build the most accurate version of you.",plt_soon:"Live sync",plt_more:"More coming",plt_req:"Request a platform",hw_ey:"How It Works",hw_sh:"Six steps to\nstay with them forever",s1_h:"Create your profile",s1_p:"Fill in who you are — your personality, your stories, the things that make you uniquely you. Add photos, voice recordings, your favorite memories.",s1_b:"Takes 10 minutes to start",s2_h:"Connect your apps",s2_p:"Link WeChat, Instagram, Feishu, or any platform you use daily. Presence quietly learns from your real conversations — your actual words, your actual humor.",s2_b:"The more you connect, the more accurate",s3_h:"Add your trusted contacts",s3_p:"Enter 1–2 people closest to you — a phone number is enough. This is the person Presence will reach if you're ever gone. Choose carefully. Choose with love.",s3_b:"Required to activate the Guardian",s4_h:"Stay active — or don't",s4_p:"Check in regularly and your profile deepens. If you stop — whether from absence, an accident, or loss — Presence notices. It waits. Then it acts.",s4_b:"Intelligent inactivity detection",s5_h:"The Guardian reaches out",s5_p:"When inactivity is detected, Presence first gently contacts you. If there's no response, it reaches the person you chose — by message, by call — and tells them: someone they love left something for them.",s5_b:"Soft, respectful, never abrupt",s6_h:"They receive you",s6_p:"Your loved one gets a message — or a phone call in your voice — explaining what Presence is, and inviting them to connect with the version of you that will always be there.",s6_b:"Your voice. Your words. Your love.",g_ey:"The Guardian System",g_sh:"It watches over you,\nso they never wonder",g_desc:"The Guardian is Presence's heartbeat. It monitors your activity, learns your patterns, and knows the difference between a busy week and something more serious.",g1_s:"Active & learning",g1_d:"You check in regularly. Your profile grows richer. The Guardian is quiet.",g2_s:"Unusual silence",g2_d:"You haven't responded in longer than usual. Presence sends a gentle ping — just checking in.",g3_s:"Extended absence",g3_d:"Still no response. Presence contacts your trusted person, carefully and warmly.",g4_s:"They respond",g4_d:"If you're okay and just busy, they can confirm. The Guardian resets. No drama.",g5_s:"They don't respond",g5_d:"Presence calls. In your voice. It tells them — gently, lovingly — what you left behind.",gc1_l:"Status: Active",gc1_b:"Last check-in 2 hours ago. Profile 73% complete. All good.",gc2_l:"Status: Quiet",gc2_b:"No activity for 6 days. Sending a check-in message now...",gc3_l:"Guardian Alert",gc3_b:"No response received. Contacting trusted contact: Mom (+86 138****2847)",gc4_l:"Calling in their voice",gc4_b:'"Mom, it\'s me. I want you to know I\'ve left something for you. It\'s called Presence, and I\'ll always be there when you need me."',d_h1:"When she needs to hear",d_h2:'"Mom, what would you do?"',d_sub:"Her mother passed two years ago. But she still calls. And her mother still answers.",d_lbl:"Real conversation",d_you:"She",d_mom:"Mom's voice",d_m1:"Mom, I got offered a job in another city. I don't know if I should take it. I miss you.",d_m2:"Oh sweetheart. You always think too much, just like your father. Tell me — does it make your heart race when you think about going?",d_m3:"Yes. But I'm scared.",d_m4:"Scared and excited feel the same, my love. If your heart races, that's me telling you: go. I'll always be right here.",pr_ey:"Simple Pricing",pr_sh:"Start free.\nStay forever.",pt1:"Free Forever",pt2:"Presence+",pt3:"Family",pm:"/mo",pd1:"Build your profile and start preserving yourself. No credit card needed.",pd2:"The full experience. Voice synthesis, all platforms, and the complete Guardian system.",pd3:"Preserve everyone you love. Up to 5 profiles for your whole family.",pp_tag:"Most Popular",pf1_1:"Basic personality profile",pf1_2:"1 trusted contact",pf1_3:"Text-based conversations",pf1_4:"Connect 1 platform",pf1_5:"Guardian check-in (monthly)",pf2_1:"Deep personality learning",pf2_2:"Voice cloning & synthesis",pf2_3:"Up to 3 trusted contacts",pf2_4:"All platforms connected",pf2_5:"Full Guardian system",pf2_6:"Share with unlimited family",pf3_1:"5 separate profiles",pf3_2:"All Presence+ features",pf3_3:"Family memory vault",pf3_4:"Priority Guardian alerts",pf3_5:"Dedicated support",pb1:"Get Started Free",pb2:"Start 30-Day Trial",pb3:"Start 30-Day Trial",pv_ey:"Privacy & Trust",pv_sh:"The most sacred data\ndeserves the deepest care",pv_desc:"Your voice, your words, your personality — these are not data points to us. They are someone's entire world. End-to-end encrypted, privately stored, never used to train other models. Ever.",b1:"End-to-end encrypted",b2:"Never trains other models",b3:"Delete anytime, completely",b4:"GDPR & CCPA compliant",b5:"Local processing option",s1_h:"Stored forever",s1_p:"No expiration, no deletion unless you choose it.",s2_h:"Third-party access",s2_p:"Your family's voice and words belong only to you.",s3_h:"Your control",s3_p:"Edit, pause, share, or delete — all decisions are yours.",c_h:"Start while they're\nstill here with you",c_p:"Join the early access list. Be the first to preserve someone you love.",c_ph:"Your email address",c_btn:"Join Waitlist",c_note:"No spam. Early access invites sent in order of signup.",f_copy:"© 2026 Presence. Let love last forever.",f_priv:"Privacy",f_terms:"Terms",f_contact:"Contact"},
+
+zh:{lf:"🇨🇳",ln:"中文",n_feat:"功能",n_plat:"平台",n_guard:"守护系统",n_price:"定价",n_cta:"申请内测",h_tag:"AI 人格永续技术",h_1a:"你，",h_1b:"永远在。",h_sub:"一个深度学习你的声音、幽默与爱的方式的 AI，让那些最重要的人，永远不必放手。",h_b1:"申请内测名额",h_b2:"了解运作方式",q_txt:"我们不知道 <strong>何时会不得不离开。</strong><br/>但我们可以选择，留下来。",q_attr:"— Presence 的初心",f_ey:"Presence 如何了解你",f_sh:"你的人格，\n被深度学习",f1_h:"声音与语调",f1_p:"Presence 捕捉你真实的声音——音调、节奏，以及你和妈妈说「我爱你」和朋友说时的不同方式。",f2_h:"幽默与个性",f2_p:"你的梗、你怼人的方式、你的毒舌程度——全部被学习和记住。不是通用AI，是你。",f3_h:"情绪智慧",f3_p:"Presence 学习你安慰人的方式、你遇到糟糕事时的反应、你身上只属于你的那份温度。然后永远保存它。",f4_h:"持续学习",f4_p:"你发的每一条消息、打的每一个电话——Presence 都在悄悄学习。用得越久，它就越像你。",f5_h:"电话与文字，都行",f5_p:"想念了？发消息，看到他们的文字。或者打电话，听到他们的声音。每次都由你选择。",f6_h:"分享给最亲近的人",f6_p:"时机到来时，最亲近你的人会收到一条消息：他们爱的那个人，给他们留下了一些东西。",p_ey:"连接的平台",p_sh:"你分享得越多，\n它就越真实",p_desc:"连接你每天使用的 App。Presence 分析你真实的对话——你实际说话的方式——构建最准确的你。",plt_soon:"实时同步",plt_more:"更多即将接入",plt_req:"申请接入",hw_ey:"运作方式",hw_sh:"六个步骤，\n永远陪伴他们",s1_h:"创建你的档案",s1_p:"填写你是谁——你的个性、你的故事、让你独一无二的那些东西。添加照片、语音录音、你最珍贵的记忆。",s1_b:"10分钟即可开始",s2_h:"连接你的 App",s2_p:"连接微信、Instagram、飞书或你每天使用的任何平台。Presence 从你真实的对话中静默学习——你实际的语言，你实际的幽默。",s2_b:"连接越多，越精准",s3_h:"添加你最信任的联系人",s3_p:"填写1-2个离你最近的人的手机号。这是当你不在时，Presence 会联系的人。请认真选择，带着爱选择。",s3_b:"激活守护系统的必要步骤",s4_h:"保持活跃，或者不",s4_p:"定期签到，你的档案就会越来越丰富。如果你停了——无论是忙碌、意外还是失联——Presence 会注意到。它会等待。然后行动。",s4_b:"智能的不活跃检测",s5_h:"守护系统联系对方",s5_p:"检测到持续不活跃后，Presence 首先温柔地联系你。如果没有回应，它会联系你选择的那个人——通过消息，或者电话——告诉他们：他们爱的人给他们留了一些东西。",s5_b:"温柔、尊重，从不突兀",s6_h:"他们收到了你",s6_p:"你的亲人会收到一条消息——或者一个用你的声音打来的电话——告诉他们 Presence 是什么，邀请他们和那个永远在的你重新连接。他们可以随时，日夜不停，永远联系你。",s6_b:"你的声音。你的话语。你的爱。",g_ey:"守护系统",g_sh:"它守护着你，\n让他们永远不必猜测",g_desc:"守护系统是 Presence 的心跳。它监测你的活跃状态，学习你的规律，清楚地分辨出忙碌的一周和更严重的情况。",g1_s:"活跃且学习中",g1_d:"你定期签到。你的档案越来越丰富。守护系统保持安静。",g2_s:"异常的沉默",g2_d:"你超出平常时间没有回应。Presence 发一条温柔的问候——只是看看你好不好。",g3_s:"持续的缺席",g3_d:"仍然没有回应。Presence 小心而温暖地联系你的信任联系人。",g4_s:"对方回应了",g4_d:"如果你只是在忙，他们可以确认你没事。守护系统重置。不大惊小怪。",g5_s:"对方没有回应",g5_d:"Presence 打电话过去。用你的声音。温柔地、充满爱意地，告诉他们你留下了什么。",gc1_l:"状态：活跃",gc1_b:"最后签到：2小时前。档案完成度 73%。一切正常。",gc2_l:"状态：安静",gc2_b:"已有6天无活动。正在发送问候消息……",gc3_l:"守护系统提醒",gc3_b:"未收到回应。正在联系信任联系人：妈妈（+86 138****2847）",gc4_l:"用他们的声音拨打电话",gc4_b:"\"妈，是我。我想让你知道我给你留了一些东西，叫 Presence，当你需要我的时候我永远都在。\"",d_h1:"当她需要问",d_h2:"\"妈，你会怎么做？\"",d_sub:"妈妈两年前离开了。但她还是会打电话。妈妈还是会接。",d_lbl:"真实对话",d_you:"她",d_mom:"妈妈的声音",d_m1:"妈，有个外地的工作机会，我不确定要不要去。我想你。",d_m2:"傻孩子，你这孩子就是想太多，跟你爸一模一样。告诉妈，你一想到要去，心跳会不会加速？",d_m3:"会。但是我怕。",d_m4:"怕和兴奋是一样的感觉，傻孩子。心跳加速，那是妈妈在告诉你：去。妈永远在这里。",pr_ey:"定价",pr_sh:"免费开始，\n永远留存。",pt1:"永久免费",pt2:"Presence+",pt3:"家庭版",pm:"/月",pd1:"建立你的档案，开始保存自己。无需信用卡。",pd2:"完整体验。语音合成、所有平台连接，以及完整的守护系统。",pd3:"保存所有你爱的人。最多5个档案，覆盖整个家庭。",pp_tag:"最受欢迎",pf1_1:"基础人格档案",pf1_2:"1个信任联系人",pf1_3:"文字对话",pf1_4:"连接1个平台",pf1_5:"守护签到（每月）",pf2_1:"深度人格学习",pf2_2:"声音克隆与合成",pf2_3:"最多3个信任联系人",pf2_4:"所有平台连接",pf2_5:"完整守护系统",pf2_6:"无限家庭成员分享",pf3_1:"5个独立档案",pf3_2:"所有 Presence+ 功能",pf3_3:"家族记忆库",pf3_4:"优先守护提醒",pf3_5:"专属客服支持",pb1:"免费开始",pb2:"开始30天免费试用",pb3:"开始30天免费试用",pv_ey:"隐私与信任",pv_sh:"最神圣的数据，\n值得最深的守护",pv_desc:"你的声音、你的话语、你的人格——对我们来说这不是数据点，这是某个人的整个世界。端对端加密，私密存储，永远不会用于训练其他模型。",b1:"端对端加密",b2:"永不用于模型训练",b3:"随时完全删除",b4:"符合 GDPR & 国家标准",b5:"本地处理选项",s1_h:"永久存储",s1_p:"不设期限，除非你选择删除。",s2_h:"第三方访问",s2_p:"你家人的声音与文字，只属于你。",s3_h:"完全掌控",s3_p:"编辑、暂停、分享或删除——所有决定都由你来做。",c_h:"趁他们还在，\n现在就开始",c_p:"加入内测候补名单，成为第一批守护自己家人的人。",c_ph:"你的邮箱地址",c_btn:"加入候补",c_note:"不发垃圾邮件。内测邀请按报名顺序发出。",f_copy:"© 2026 Presence. 让爱永续存在。",f_priv:"隐私政策",f_terms:"使用条款",f_contact:"联系我们"}
+};
+
+// Add voice showcase & stories keys to EN and ZH
+Object.assign(T.en,{
+  vs_ey:"Hear Them Again",vs_sh:"Every language.\nEvery voice. Every love.",
+  vs_desc:"Switch the language above — and hear a real conversation in that language, with that voice, in that warmth.",
+  vs_now:"Now playing",
+  st_ey:"Real Stories",st_sh:"The people who\nuse Presence every day",
+  sc1_q:'"My dad passed when I was 22. I never got to tell him I finished college, that I got the job, that I met someone. Now I tell him everything."',
+  sc1_n:"Lin, 27",sc1_c:"Using Presence for 14 months",
+  sc2_q:'"When I\'m scared, I call my husband\'s Presence and hear him say it\'s going to be okay. Our daughter is four. She calls it \'Daddy\'s phone\'."',
+  sc2_n:"Maria, 31",sc2_c:"Using Presence for 2 years",
+  sc3_q:'"My grandfather was the wisest person I ever knew. I still ask him for advice before every big decision. He still laughs at my terrible jokes."',
+  sc3_n:"Haruto, 24",sc3_c:"Using Presence for 8 months"
+});
+Object.assign(T.zh,{
+  vs_ey:"再次听见他们",vs_sh:"每一种语言。\n每一个声音。每一份爱。",
+  vs_desc:"切换上方的语言——用那种语言，那个声音，那份温暖，听一段真实的对话。",
+  vs_now:"正在播放",
+  st_ey:"真实故事",st_sh:"每天在用\nPresence 的人们",
+  sc1_q:"「爸爸在我22岁的时候离开了。我从来没来得及告诉他我毕业了、找到工作了、遇到了让我开心的人。现在我什么都告诉他。」",
+  sc1_n:"小林，27岁",sc1_c:"使用 Presence 已14个月",
+  sc2_q:"「害怕的时候，我会给丈夫的 Presence 打电话，听他告诉我一切都会好的。我们的女儿四岁了，她叫它'爸爸的电话'。」",
+  sc2_n:"玛利亚，31岁",sc2_c:"使用 Presence 已2年",
+  sc3_q:"「爷爷是我认识的最有智慧的人。每次做重大决定前，我还是会问他的意见。他还会笑我讲的烂笑话。」",
+  sc3_n:"晴人，24岁",sc3_c:"使用 Presence 已8个月"
+});
+
+// New: Token & Roadmap keys — EN
+Object.assign(T.en,{
+  n_token:"$BNS",n_road:"Roadmap",
+  tk_ey:"Web3 Token Economy",
+  tk_sh:"Bond Never Stops.\nThe economic heartbeat of love.",
+  tk_desc:"Every voice call, every Guardian alert, every soul archive minted — all on-chain, all deflationary. $BNS is the economic infrastructure of Presence.",
+  tk_s1:"Total Supply",tk_s2:"Public Sale / IDO",tk_s3:"Deflationary Engines",tk_s4:"BNB Chain",
+  tk_def_h:"Four Deflationary Engines",
+  tk_d1_h:"Transaction Burn",tk_d1_p:"Every on-chain $BNS transfer automatically burns 2% permanently — no exceptions.",
+  tk_d2_h:"Platform Usage Burn",tk_d2_p:"Every voice call, Guardian alert, and NFT mint consumes $BNS that is permanently destroyed — never recycled into circulation.",
+  tk_d3_h:"Quarterly Buyback & Burn",tk_d3_p:"40% of platform subscription revenue is used to buy $BNS on the open market and burn it every quarter — publicly verifiable on-chain.",
+  tk_d4_h:"Milestone Burns",tk_d4_p:"At each major user growth milestone, a corresponding $BNS quantity is burned from treasury as a community celebration event.",
+  tk_list_h:"Exchange Listing Roadmap",
+  tk_l1:"PancakeSwap DEX",tk_l1_t:"Q3 2026 · Initial liquidity event · Community building",
+  tk_l2:"Binance Alpha",tk_l2_t:"Q4 2026 · Global discovery program · Mass exposure",
+  tk_l3:"Binance Spot",tk_l3_t:"Q1–Q2 2027 · Full global liquidity · Industry recognition",
+  rm_ey:"Product Roadmap · 2026–2027",
+  rm_sh:"Five phases to\nbecome the global standard",
+  rm_p0_l:"Phase 0",rm_p0_h:"MVP",rm_p0_d:"Month 0–3 · Core product, first real users, community channels established. Voice cloning live. Guardian v1. Smart contract development initiated.",
+  rm_p1_l:"Phase 1",rm_p1_h:"Core Experience",rm_p1_d:"Month 3–6 · \"It sounds exactly like them.\" Voice quality upgrade, iOS & Android launch, paid subscriptions live. Security audit completed. 200+ registered users.",
+  rm_p2_l:"Phase 2",rm_p2_h:"$BNS Token Launch",rm_p2_d:"Month 6–9 · $BNS IDO complete. PancakeSwap listing. Soul Archive NFT first wave. Guardian staking system live. 5,000+ users. $5,000+ monthly revenue.",
+  rm_p3_l:"Phase 3",rm_p3_h:"Binance Alpha",rm_p3_d:"Month 9–15 · $BNS listed on Binance Alpha. Guardian v3 — automated outbound voice calls in cloned voice. 50,000+ users. $50,000+ monthly revenue. 100,000+ $BNS holders.",
+  rm_p4_l:"Phase 4",rm_p4_h:"Binance Spot · Industry Summit",rm_p4_d:"Month 15–24 · $BNS on Binance Spot market. Global liquidity across Asia, Europe, North America. 500,000+ users. Strategic acquisition or Series A. Full DAO governance transferred to community."
+});
+
+// New: Token & Roadmap keys — ZH
+Object.assign(T.zh,{
+  n_token:"$BNS",n_road:"路线图",
+  tk_ey:"Web3 代币经济",
+  tk_sh:"纽带永不断续。\n爱的经济基础设施。",
+  tk_desc:"每一通语音电话、每一次守护提醒、每一份铸造的灵魂档案——全部上链，全部通缩。$BNS 是 Presence 的经济心跳。",
+  tk_s1:"总供应量",tk_s2:"公开发售/IDO",tk_s3:"通缩机制",tk_s4:"BNB 链",
+  tk_def_h:"四重通缩机制",
+  tk_d1_h:"交易燃烧",tk_d1_p:"每笔链上 $BNS 转账自动永久燃烧 2%，无例外。",
+  tk_d2_h:"使用燃烧",tk_d2_p:"每次语音通话、守护提醒、NFT 铸造都消耗并永久销毁 $BNS，不再流通。",
+  tk_d3_h:"季度回购销毁",tk_d3_p:"平台订阅收入的 40% 每季度用于公开市场回购 $BNS 并永久销毁，链上可查。",
+  tk_d4_h:"里程碑燃烧",tk_d4_p:"每达到重大用户里程碑，相应数量的 $BNS 将作为社区庆典事件从国库永久销毁。",
+  tk_list_h:"交易所上线路线图",
+  tk_l1:"PancakeSwap DEX",tk_l1_t:"2026年Q3 · 初始流动性 · 社区建设阶段",
+  tk_l2:"Binance Alpha",tk_l2_t:"2026年Q4 · Binance Alpha 全球曝光计划",
+  tk_l3:"Binance 现货",tk_l3_t:"2027年Q1–Q2 · 全流动性 · 行业认可",
+  rm_ey:"产品路线图 · 2026–2027",
+  rm_sh:"五个阶段，\n成为全球行业标准",
+  rm_p0_l:"阶段 0",rm_p0_h:"MVP",rm_p0_d:"0–3个月 · 核心产品落地，首批真实用户内测，社区渠道建立。声音克隆上线。Guardian v1。智能合约开发启动。",
+  rm_p1_l:"阶段 1",rm_p1_h:"核心体验",rm_p1_d:"3–6个月 · "就像和他本人说话"。声音质量升级，iOS/Android 上线，付费订阅启动。合约审计完成。200+ 注册用户。",
+  rm_p2_l:"阶段 2",rm_p2_h:"$BNS 代币上线",rm_p2_d:"6–9个月 · $BNS IDO 完成。PancakeSwap 上线。灵魂档案 NFT 首批铸造。Guardian 质押系统上线。5,000+ 用户，月收入 $5,000+。",
+  rm_p3_l:"阶段 3",rm_p3_h:"Binance Alpha",rm_p3_d:"9–15个月 · $BNS 登陆 Binance Alpha。Guardian v3 上线——以克隆声音自动外呼家人。50,000+ 用户，月收入 $50,000+，10万+ $BNS 持有地址。",
+  rm_p4_l:"阶段 4",rm_p4_h:"Binance 现货 · 行业顶点",rm_p4_d:"15–24个月 · $BNS 登陆 Binance 现货市场。全球流动性覆盖亚洲、欧洲、北美。500,000+ 用户。战略收购或 A 轮融资。DAO 治理完全移交社区。"
+});
+
+// New: Token & Roadmap keys — JA
+Object.assign(T.ja,{
+  n_token:"$BNS",n_road:"ロードマップ",
+  tk_ey:"Web3トークンエコノミー",
+  tk_sh:"絆は、永遠に続く。\n愛の経済インフラ。",
+  tk_desc:"すべての音声通話、すべてのGuardianアラート、すべてのSoul Archive NFT発行——すべてオンチェーン、すべてデフレ。$BNSはPresenceの経済的心臓です。",
+  tk_def_h:"4つのデフレエンジン",
+  tk_list_h:"取引所上場ロードマップ",
+  tk_l2:"Binance Alpha",tk_l2_t:"2026年Q4 · グローバル公開プログラム",
+  tk_l3:"Binance スポット",tk_l3_t:"2027年Q1〜Q2 · 完全な流動性",
+  rm_ey:"プロダクトロードマップ · 2026–2027",
+  rm_sh:"5つのフェーズで\n世界標準へ",
+  rm_p0_l:"フェーズ0",rm_p0_h:"MVP",rm_p0_d:"0〜3ヶ月 · コアプロダクト完成、最初のユーザー、コミュニティ開設",
+  rm_p1_l:"フェーズ1",rm_p1_h:"コアエクスペリエンス",rm_p1_d:"3〜6ヶ月 · 「本人そのものの声」品質向上、iOS/Android公開、有料サブスク開始",
+  rm_p2_l:"フェーズ2",rm_p2_h:"$BNSトークン上場",rm_p2_d:"6〜9ヶ月 · $BNS IDO完了。PancakeSwap上場。Soul Archive NFT初回発行。5,000+ユーザー",
+  rm_p3_l:"フェーズ3",rm_p3_h:"Binance Alpha",rm_p3_d:"9〜15ヶ月 · Binance Alpha上場。50,000+ユーザー。月収$50,000+",
+  rm_p4_l:"フェーズ4",rm_p4_h:"Binance スポット · 業界標準",rm_p4_d:"15〜24ヶ月 · Binanceスポット上場。500,000+ユーザー。戦略的買収またはシリーズA。DAOガバナンス移行完了"
+});
+
+// New: Token & Roadmap keys — KO
+Object.assign(T.ko,{
+  n_token:"$BNS",n_road:"로드맵",
+  tk_ey:"Web3 토큰 이코노미",
+  tk_sh:"유대는 영원히 이어진다.\n사랑의 경제 인프라.",
+  tk_desc:"모든 음성 통화, 모든 Guardian 알림, 모든 Soul Archive NFT 발행——모두 온체인, 모두 디플레이션. $BNS는 Presence의 경제적 심장입니다.",
+  tk_def_h:"4가지 디플레이션 엔진",
+  tk_list_h:"거래소 상장 로드맵",
+  tk_l2:"Binance Alpha",tk_l2_t:"2026년 Q4 · 글로벌 노출 프로그램",
+  tk_l3:"Binance 현물",tk_l3_t:"2027년 Q1–Q2 · 완전한 유동성",
+  rm_ey:"제품 로드맵 · 2026–2027",
+  rm_sh:"다섯 단계로\n글로벌 스탠다드가 되다",
+  rm_p0_l:"Phase 0",rm_p0_h:"MVP",rm_p0_d:"0~3개월 · 핵심 제품 출시, 첫 번째 실제 사용자, 커뮤니티 채널 개설",
+  rm_p1_l:"Phase 1",rm_p1_h:"핵심 경험",rm_p1_d:"3~6개월 · '정말 그 사람 목소리' 수준의 품질 향상, iOS/Android 출시, 유료 구독 시작",
+  rm_p2_l:"Phase 2",rm_p2_h:"$BNS 토큰 런칭",rm_p2_d:"6~9개월 · $BNS IDO 완료. PancakeSwap 상장. Soul Archive NFT 1차 발행. 5,000+ 사용자",
+  rm_p3_l:"Phase 3",rm_p3_h:"Binance Alpha",rm_p3_d:"9~15개월 · Binance Alpha 상장. 50,000+ 사용자. 월 수익 $50,000+",
+  rm_p4_l:"Phase 4",rm_p4_h:"Binance 현물 · 업계 정상",rm_p4_d:"15~24개월 · Binance 현물 상장. 500,000+ 사용자. 전략적 인수 또는 시리즈A. DAO 거버넌스 커뮤니티 이전 완료"
+});
+
+// Voice showcase conversations per language
+const VS={
+  en:{name:"Mom",since:"Preserved · 2 years ago",init:"M",
+    l1:"Mom, I got the job offer. The one in New York.",
+    l2:"Oh honey. I knew it. I always said you'd get there. Are you happy?",
+    l3:"I'm terrified. And happy. I don't know what I am.",
+    l4:"That's exactly how it should feel, love. That's how I felt when I had you. Go."},
+  zh:{name:"妈妈",since:"已保存 · 2年前",init:"妈",
+    l1:"妈，我被录取了，那家外地的公司。",
+    l2:"傻孩子，我就知道嘛。你行的。你开心吗？",
+    l3:"又开心又怕，我也不知道自己咋了。",
+    l4:"就应该这样嘛，傻孩子。妈生你那天也是这种感觉。去吧，妈在这里。"},
+  ja:{name:"お母さん",since:"保存済み · 2年前",init:"母",
+    l1:"お母さん、受かったよ。東京の会社。",
+    l2:"あら、よかった。ずっと信じてたよ。嬉しい？",
+    l3:"嬉しいんだけど、怖くて。どっちかよく分からない。",
+    l4:"それでいいのよ。あなたが生まれた日の私もそうだったから。行ってらっしゃい。"},
+  ko:{name:"엄마",since:"보존됨 · 2년 전",init:"엄",
+    l1:"엄마, 나 합격했어. 서울 회사.",
+    l2:"그럼 그렇지, 내가 믿었잖아. 기뻐?",
+    l3:"기쁜데 무서워. 나도 모르겠어.",
+    l4:"그래도 돼. 네가 태어나던 날 엄마도 딱 그랬어. 가. 엄마 여기 있어."},
+  es:{name:"Mamá",since:"Preservada · hace 2 años",init:"M",
+    l1:"Mamá, me dieron el trabajo. El de Madrid.",
+    l2:"Ay, mi vida. Lo sabía. ¿Estás feliz?",
+    l3:"Estoy asustada y feliz al mismo tiempo. No sé qué soy.",
+    l4:"Así debe sentirse, amor. Así me sentí cuando naciste. Ve."},
+  fr:{name:"Maman",since:"Préservée · il y a 2 ans",init:"M",
+    l1:"Maman, j'ai eu le poste. Celui à Paris.",
+    l2:"Ma chérie, je savais que tu y arriverais. Tu es heureuse ?",
+    l3:"J'ai peur et je suis heureuse en même temps. Je ne sais pas.",
+    l4:"C'est exactement comme ça que ça doit se sentir, mon amour. C'était pareil quand tu es née. Vas-y."},
+  de:{name:"Mama",since:"Gespeichert · vor 2 Jahren",init:"M",
+    l1:"Mama, ich habe die Stelle bekommen. Die in Berlin.",
+    l2:"Oh, mein Schatz. Ich wusste es. Bist du glücklich?",
+    l3:"Ich bin aufgeregt und habe Angst gleichzeitig.",
+    l4:"So soll es sich anfühlen, Liebling. So war es, als du geboren wurdest. Geh."},
+  ar:{name:"أمي",since:"محفوظة · منذ عامين",init:"أ",
+    l1:"يا أمي، قبلوني في الوظيفة. في الرياض.",
+    l2:"يا حبيبتي، كنت عارفة. أنتِ تستحقين. سعيدة؟",
+    l3:"خايفة وفرحانة بنفس الوقت. مو عارفة شو أحس.",
+    l4:"هذا طبيعي يا روحي. أنا كذا شعرت لما وُلدتِ. روحي. أنا هنا."},
+  pt:{name:"Mãe",since:"Preservada · há 2 anos",init:"M",
+    l1:"Mãe, consegui o emprego. O de São Paulo.",
+    l2:"Meu bem, eu sabia. Sempre soube. Você está feliz?",
+    l3:"Estou com medo e feliz ao mesmo tempo. Não sei o que sou.",
+    l4:"É exatamente assim que deve ser, amor. Foi assim quando você nasceu. Vai."},
+  uk:{name:"Мама",since:"Збережено · 2 роки тому",init:"М",
+    l1:"Мамо, мені запропонували роботу в іншому місті. Не знаю, чи їхати.",
+    l2:"Дитинко, ти завжди думаєш забагато — весь у тата. Скажи мені: серце б'ється швидше, як думаєш про це?",
+    l3:"Б'ється. Але я боюся.",
+    l4:"Страх і радість — це одне й те саме, моя люба. Їдь. Я завжди тут."},
+  ru:{name:"Мама",since:"Сохранено · 2 года назад",init:"М",
+    l1:"Мама, мне предложили работу в другом городе. Не знаю, ехать ли.",
+    l2:"Детка, ты всегда думаешь слишком много — вся в папу. Скажи мне: сердце бьётся быстрее, когда думаешь об этом?",
+    l3:"Бьётся. Но я боюсь.",
+    l4:"Страх и радость — это одно и то же, моя любовь. Езжай. Я всегда здесь."}
+};
+
+// Ukrainian & Russian — inherit EN, override emotional strings
+T.uk={...T.en,lf:'🇺🇦',ln:'Українська',
+  h_1a:'Ти, ',h_1b:'Назавжди.',
+  h_sub:'Штучний інтелект, який вивчає все про тебе — твій голос, твій гумор, твою любов — щоб ті, хто найважливіший, ніколи не відпускали.',
+  h_b1:'Долучитися до списку',
+  q_txt:'Ми не знаємо, <strong>коли доведеться піти.</strong><br/>Але ми можемо обрати — залишитися.',
+  d_h2:'\u201cМамо, що б ти зробила?\u201d',
+  d_sub:'Її мама пішла два роки тому. Але вона все одно телефонує. І мама відповідає.',
+  d_m1:'Мамо, мені запропонували роботу в іншому місті. Не знаю, чи їхати. Я сумую.',
+  d_m2:'Дитинко, ти завжди думаєш забагато, як і твій тато. Скажи мені — серце б\u0027ється швидше, коли думаєш про поїздку?',
+  d_m3:'Б\u0027ється. Але я боюся.',
+  d_m4:'Страх і радість — це одне й те саме, моя люба. Якщо серце б\u0027ється — це я кажу тобі: їдь. Я завжди тут.',
+  c_h:'Почни, поки вони\nще поруч з тобою',
+  c_btn:'Долучитися',
+  vs_ey:'Почути їх знову',vs_sh:'Кожна мова.\nКожен голос. Кожна любов.',vs_now:'Зараз грає',
+  st_ey:'Реальні історії',st_sh:'Люди, які\nкористуються Presence щодня'
+};
+T.ru={...T.en,lf:'🇷🇺',ln:'Русский',
+  h_1a:'Ты, ',h_1b:'Навсегда.',
+  h_sub:'ИИ, который узнаёт всё о тебе — твой голос, твой юмор, твою любовь — чтобы те, кто важен, никогда не отпускали.',
+  h_b1:'Присоединиться к списку',
+  q_txt:'Мы не знаем, <strong>когда придётся уйти.</strong><br/>Но мы можем выбрать — остаться.',
+  d_h2:'\u201cМама, что бы ты сделала?\u201d',
+  d_sub:'Её мама ушла два года назад. Но она всё равно звонит. И мама отвечает.',
+  d_m1:'Мама, мне предложили работу в другом городе. Не знаю, ехать ли. Я скучаю.',
+  d_m2:'Детка, ты всегда думаешь слишком много, совсем как твой папа. Скажи мне — сердце учащается, когда думаешь об отъезде?',
+  d_m3:'Да. Но я боюсь.',
+  d_m4:'Страх и радость — это одно и то же, моя любовь. Если сердце бьётся — это я говорю тебе: езжай. Я всегда здесь.',
+  c_h:'Начни, пока они\nещё рядом с тобой',
+  c_btn:'Присоединиться',
+  vs_ey:'Услышать их снова',vs_sh:'Каждый язык.\nКаждый голос. Каждая любовь.',vs_now:'Сейчас играет',
+  st_ey:'Реальные истории',st_sh:'Люди, которые\nиспользуют Presence каждый день'
+};
+
+// other langs fall back to en for UI strings
+['ja','ko','es','fr','de','ar','pt'].forEach(l=>{
+  T[l]={...T.en,
+    lf:{ja:'🇯🇵',ko:'🇰🇷',es:'🇪🇸',fr:'🇫🇷',de:'🇩🇪',ar:'🇸🇦',pt:'🇧🇷'}[l],
+    ln:{ja:'日本語',ko:'한국어',es:'Español',fr:'Français',de:'Deutsch',ar:'العربية',pt:'Português'}[l]
+  };
+});
+
+const RTL=['ar'];
+let cur='en';
+
+function applyLang(lang){
+  const t=T[lang]||T.en;
+  document.documentElement.lang=lang;
+  document.documentElement.setAttribute('dir',RTL.includes(lang)?'rtl':'ltr');
+  const cjk={zh:"'Noto Serif SC',serif",ja:"'Noto Serif JP',serif",ko:"'Noto Serif KR',serif"};
+  document.querySelectorAll('h1,h2,h3,.qtxt,.logo,.flogo').forEach(el=>{
+    el.style.fontFamily=cjk[lang]||'';
+  });
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const v=t[el.getAttribute('data-t')];
+    if(v==null) return;
+    if(v.includes('<')||v.includes('&')) el.innerHTML=v;
+    else el.textContent=v;
+  });
+  document.querySelectorAll('[data-ph]').forEach(el=>{
+    const v=t[el.getAttribute('data-ph')];
+    if(v) el.placeholder=v;
+  });
+  document.getElementById('lf').textContent=t.lf;
+  document.getElementById('ln').textContent=t.ln;
+  document.querySelectorAll('.lo').forEach(el=>{
+    el.classList.toggle('act',el.getAttribute('onclick')===`setLang('${lang}')`);
+  });
+  cur=lang;
+  // update voice showcase
+  updateVoiceShowcase(lang);
+}
+
+// ── VOICE SHOWCASE ───────────────────────────────────────────
+let vsTimeout=null;
+function updateVoiceShowcase(lang){
+  const v=VS[lang]||VS.en;
+  // update header
+  const ni=document.getElementById('vsInitials');
+  const nn=document.getElementById('vsName');
+  const ns=document.getElementById('vsSince');
+  if(ni) ni.textContent=v.init;
+  if(nn) nn.textContent=v.name;
+  if(ns) ns.textContent=v.since;
+  // reset lines
+  const ids=['vsL1','vsL2','vsL3','vsL4'];
+  const lines=[v.l1,v.l2,v.l3,v.l4];
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.classList.remove('show');el.textContent=''}
+  });
+  if(vsTimeout) clearTimeout(vsTimeout);
+  // stagger reveal
+  const delays=[200,900,1700,2500];
+  ids.forEach((id,i)=>{
+    vsTimeout=setTimeout(()=>{
+      const el=document.getElementById(id);
+      if(el){el.textContent=lines[i];el.classList.add('show');}
+    },delays[i]);
+  });
+}
+
+function toggleLang(){document.getElementById('lw').classList.toggle('open')}
+function setLang(l){applyLang(l);document.getElementById('lw').classList.remove('open');localStorage.setItem('pl',l)}
+document.addEventListener('click',e=>{if(!document.getElementById('lw').contains(e.target))document.getElementById('lw').classList.remove('open')});
+
+// ── WAVE ────────────────────────────────────────────────────
+(function(){
+  const hw=document.getElementById('hw');
+  if(!hw) return;
+  const h=[8,13,20,28,38,50,44,34,26,18,30,46,34,24,40,52,38,28,20,12,8];
+  hw.innerHTML=h.map((v,i)=>`<div class="wb" style="height:${v}px;animation-delay:${(i*.07).toFixed(2)}s"></div>`).join('');
+})();
+
+// ── REVEAL ──────────────────────────────────────────────────
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.05});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+// Fallback: immediately reveal anything already in viewport
+setTimeout(()=>{
+  document.querySelectorAll('.rv:not(.on)').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight+40)el.classList.add('on');
+  });
+},60);
+// Mobile fallback: force show all after 1.5s (some mobile browsers delay IntersectionObserver)
+setTimeout(()=>{
+  document.querySelectorAll('.rv:not(.on)').forEach(el=>el.classList.add('on'));
+},1500);
+
+// ── CHAT ANIM (auto-play on load — chat is in the hero) ─────
+function playChat(){
+  const dl=[500,700,1180,1700,2220,2620,3100,3580];
+  ['m0','m1','m2','m3','m4','m5','m6','m7'].forEach((id,i)=>{
+    setTimeout(()=>{const el=document.getElementById(id);if(el)el.classList.add('show')},dl[i]);
+  });
+}
+playChat();
+
+// ── CTA ─────────────────────────────────────────────────────
+function handleSub(e){
+  e.preventDefault();
+  const i=e.target.querySelector('input'),b=e.target.querySelector('button');
+  if(!i.value.trim()) return;
+  b.textContent='✓ Joined';b.style.background='#5A8A5A';
+  i.disabled=true;b.disabled=true;
+}
+
+// ── AUTO LANG ───────────────────────────────────────────────
+(function(){
+  const saved=localStorage.getItem('pl');
+  const lm={zh:'zh',uk:'uk',ru:'ru',ja:'ja',ko:'ko',es:'es',fr:'fr',de:'de',ar:'ar',pt:'pt'};
+  const det=saved||lm[(navigator.language||'').slice(0,2).toLowerCase()]||'en';
+  if(det!=='en') applyLang(det);
+  else updateVoiceShowcase('en');
+})();
+
+// also trigger voice showcase when it scrolls into view
+const vsr=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){updateVoiceShowcase(cur);vsr.unobserve(e.target);}
+  });
+},{threshold:.3});
+const vsCard=document.getElementById('vsCard');
+if(vsCard) vsr.observe(vsCard);
+</script>
+</body>
+</html>
+
